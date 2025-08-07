@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header__content">
+
+    @if( isLoggedIn() ){
+      <button class="header__content__close_nav" title="cerrar menu" (click)="handleOpenNavbar()"></button>
+    }
+    <h1 class="header__content__title">Central de citas</h1>
+
+    <div class="header__content__actions">
+      @if( !isLoggedIn() ){
+        <button class="header__content__actions__singIn" title="iniciar sesion" (click)="handleOpenSing()"></button>
+      }
+
+      @if( isLoggedIn() ){
+        <button class="header__content__actions__singClose" title="cerrar sesion" (click)="handleCloseSing()"></button>
+      }
+    </div>
+  </div>
+</header>
+
+

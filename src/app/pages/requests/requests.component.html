@@ -1,0 +1,103 @@
+<div class="content__request">
+  <div class="content__request__header">
+    <h3>Solicitar citas</h3>
+    <div class="content__request__header__actions">
+      <button type="button" class="btn_icon" (click)="handleLoadDataUser()" ></button>
+    </div>
+  </div>
+  <ul class="content__request__body">
+      @for( relative of relatives; track $index ){
+        <li class="content__request__body__item" (click)="handleLoadDataRelative(relative)">
+          <span>{{ letterInitials(relative) }}</span>
+          {{ relative.name }} {{ relative.lastname }}
+        </li>
+      }
+  </ul>
+</div>
+
+<div class="overlay__request" #overlay>
+  <div class="overlay__request__popup">
+    <div class="overlay__request__popup__header">
+      <h4>crear familiar</h4>
+      <button type="button" (click)="handleOpenAndCloseOverlay()"></button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="overlay__request__popup__body">
+      <div class="form_control name">
+        <label for="name_relative">Nombres</label>
+        <input formControlName="name" type="text" name="name" id="name_relative"/>
+        <p class="form_error" [hidden]="name.valid || name.pristine">
+          ingrese los nombres
+        </p>
+      </div>
+
+      <div class="form_control lastname">
+        <label for="lastname_relative">apellidos</label>
+        <input formControlName="lastname" type="text" name="lastname" id="lastname_relative">
+        <p class="form_error" [hidden]="lastname.valid || lastname.pristine">
+          ingrese los apellidos
+        </p>
+      </div>
+      <div class="form_control type_document">
+        <label for="type_document_relative">tipo de documento</label>
+        <select formControlName="type_document" name="type_document" id="type_document__employee">
+          <option selected value>seleccione el tipo de documento</option>
+          <option value="t.i">tarjeta de identidad</option>
+          <option value="c.c">cedula de ciudadania</option>
+          <option value="p.p">pasaporte</option>
+          <option value="l.c">licencia de conducir</option>
+          <option value="t.r">tarjeta de residencia</option>
+          <option value="c.m">carne militar</option>
+        </select>
+        <p class="form_error" [hidden]="type_document.valid">
+          seleccione el tipo de documento
+        </p>
+      </div>
+      <div class="form_control document">
+        <label for="document_relative">numero de documento</label>
+        <input formControlName="document" type="text" name="document" id="document_relative">
+        <p class="form_error" [hidden]="document.valid || document.pristine">
+          ingrese el numero de documento
+        </p>
+      </div>
+      <div class="form_control phone">
+        <label for="phone_relative">numero de telefono</label>
+        <input formControlName="phone" type="tel" name="phone" id="phone_relative">
+        <p class="form_error" [hidden]="phone.valid || phone.pristine">
+          ingrese un numero de telefono valido
+        </p>
+      </div>
+
+      <div class="form_control eps">
+        <label for="phone_relative">eps</label>
+        <select formControlName="eps" name="eps" id="eps">
+          <option disabled selected>seleccione la eps</option>
+          @for( eps of epss; track $index ){
+          <option [value]="eps.id">{{ eps.eps }}</option>
+          }
+        </select>
+        <p class="form_error" [hidden]="eps.valid">
+          seleccione la eps
+        </p>
+      </div>
+
+      <div class="form_control speciality">
+        <label for="phone_relative">especialidad</label>
+        <select formControlName="speciality" name="speciality" id="speciality">
+          <option selected disabled>seleccione la especialidad</option>
+          @for(speciality of specialities; track $index){
+          <option [value]="speciality.id">{{ speciality.speciality }}</option>
+          }
+        </select>
+        <p class="form_error" [hidden]="speciality.valid">
+          seleccione la especialidad
+        </p>
+      </div>
+
+      <div class="form_actions actions">
+        <button type="submit">guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<app-alerts #alert></app-alerts>

@@ -1,0 +1,94 @@
+<div class="content__doctors">
+  <div class="content__doctors__header">
+    <h3>Doctores</h3>
+    <div class="content__doctors__header__actions">
+      <input type="search" name="search" id="search" placeholder="filtrar por documento" (change)="handleSearchDoctor( $event )">
+      <button class="btn_icon" type="button" title="agregar doctor" (click)="handleOpenAndClosePopup()"></button>
+    </div>
+  </div>
+
+  <ul class="content__doctors__body">
+    @for( doctor of doctors; track $index ){
+      <li class="content__doctors__body__item" (click)="handleLoadDoctor( doctor )">
+        <span>{{ letterInitials( doctor ) }}</span>
+        {{ doctor.name }} {{ doctor.lastname }}
+      </li>
+    }
+  </ul>
+</div>
+
+
+<div class="overlay__doctors" #popup>
+  <div class="overlay__doctors__popup">
+    <div class="overlay__doctors__popup__header">
+      <h4>crear medico</h4>
+      <button class="btn_icon" title="cerrar popup" (click)="handleOpenAndClosePopup()"></button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="overlay__doctors__popup__body">
+      <div class="form_control name">
+        <label for="name">Nombres</label>
+        <input formControlName="name" type="text" name="name" id="name_doctor">
+        <p class="form_error" [hidden]="name.valid || name.pristine">
+          ingrese los nombres
+        </p>
+      </div>
+      <div class="form_control lastname">
+        <label for="lastname">apellidos</label>
+        <input formControlName="lastname" type="text" name="lastname" id="lastname_doctor">
+        <p class="form_error" [hidden]="lastname.valid || lastname.pristine">
+          ingrese los apellidos
+        </p>
+      </div>
+
+      <div class="form_control type_document">
+        <label for="name">tipo de documento</label>
+        <select formControlName="type_document" name="type_dcument" id="type_document__employee">
+          <option selected disabled>seleccione el tipo de documento</option>
+          <option value="c.c">cedula de ciudadania</option>
+          <option value="p.p">pasaporte</option>
+          <option value="l.c">licencia de conducir</option>
+          <option value="t.r">tarjeta de residencia</option>
+          <option value="c.m">carne militar</option>
+        </select>
+        <p class="form_error" [hidden]="typeDocument.valid || typeDocument.pristine">
+          seleccione el tipo de documento
+        </p>
+      </div>
+
+      <div class="form_control document">
+        <label for="document">numero de documento</label>
+        <input formControlName="document" type="text" name="document" id="document_doctor">
+        <p class="form_error" [hidden]="document.valid || document.pristine">
+          ingrese el numero de documento
+        </p>
+      </div>
+      <div class="form_control speciality">
+        <label for="speciality">especialidad medica</label>
+        <select formControlName="speciality" name="speciality" id="speciality">
+          <option disabled selected>especialidad del medico</option>
+          @for( item of specialities; track $index ){
+           <option [value]="item.id">{{ item.speciality }}</option>
+          }
+        </select>
+        <p class="form_error" [hidden]="speciality.valid">
+          seleccione la especialidad
+        </p>
+      </div>
+
+      <div class="form_actions actions">
+        @if(!isEdit){
+          <button type="submit">guardar</button>
+        }
+
+        @if( isEdit ){
+          <button (click)="handleDeleteDoctor()" type="button" class="btn_danger">eliminar</button>
+          <button (click)="handleUpdateDoctor()" type="button">guardar</button>
+        }
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
+<app-alerts #alert></app-alerts>

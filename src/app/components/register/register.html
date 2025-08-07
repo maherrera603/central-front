@@ -1,0 +1,72 @@
+<div class="content__register" id="content__register">
+  <div class="content__register__header">
+    <h3>crear cuenta</h3>
+  </div>
+  <form [formGroup]="formSingUp" (ngSubmit)="handleSubmit()" class="content__register__body">
+    <div class="form_control name">
+      <label for="name">nombres completos</label>
+      <input formControlName="name" type="text" name="name" id="name">
+      <p class="form_error" [hidden]="name.valid || name.pristine">
+        ingrese el nombre completo
+      </p>
+    </div>
+    <div class="form_control lastname">
+      <label for="lastname">apellidos completos</label>
+      <input formControlName="lastname" type="text" name="lastname" id="lastname">
+      <p class="form_error" [hidden]="lastname.valid || lastname.pristine">
+        ingrese los apellidos completos
+      </p>
+    </div>
+    <div class="form_control type_document">
+      <label for="type_document">tipo de documento</label>
+      <select formControlName="type_document" name="type_document" id="type_document">
+        <option disabled selected>seleccione el tipo de documento</option>
+        <option value="c.c">cedula de ciudadania</option>
+        <option value="p.p">pasaporte</option>
+        <option value="l.c">licencia de conducir</option>
+        <option value="t.r">tarjeta de residencia</option>
+        <option value="c.m">carne militar</option>
+
+      </select>
+      <p class="form_error" [hidden]="typeDocument.valid">
+        seleccione el tipo de documento
+      </p>
+    </div>
+    <div class="form_control document">
+      <label for="document">documento</label>
+      <input formControlName="document" type="text" name="document" id="document">
+      <p class="form_error" [hidden]="document.valid || document.pristine">
+        ingrese el numero de documento
+      </p>
+    </div>
+    <div class="form_control phone">
+      <label class="phone">telefono</label>
+      <input formControlName="phone" type="tel" name="phone" id="phone">
+      <p class="form_error" [hidden]="phone.valid || phone.pristine">
+        ingrese el numero de telefono
+      </p>
+    </div>
+    <div class="form_control email">
+      <label for="email_register">correo electronico</label>
+      <input formControlName="email" type="email" name="email" id="email_register">
+      <p class="form_error" [hidden]="email.valid || email.pristine">
+        ingrese el correo electronico
+      </p>
+    </div>
+    <div class="form_control password">
+      <label for="password">contraseña</label>
+      <input formControlName="password" type="password" name="password" id="password_register">
+      <p class="form_error" [hidden]="password.valid || password.pristine">
+        ingrese la contraseña
+      </p>
+    </div>
+    <div class="form_actions btn-send">
+      <button type="submit" [disabled]="formSingUp.invalid">crear cuenta</button>
+    </div>
+  </form>
+  <div class="content__register__footer">
+    <p>tienes una cuenta <a (click)="handleChangeToLogin()">inicia sesion</a></p>
+  </div>
+</div>
+
+

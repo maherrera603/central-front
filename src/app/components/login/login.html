@@ -1,0 +1,31 @@
+<div class="content__login" id="content__login">
+  <div class="content__login__header">
+    <h3>iniciar sesion</h3>
+  </div>
+
+  <form [formGroup]="formSingIn" (ngSubmit)="handleSubmit()" class="content__login__body">
+    <div class="form_control">
+      <label for="e-mail">correo electronico</label>
+      <input formControlName="email" type="email" name="email" id="e-mail">
+      <p class="form_error" [hidden]="email.valid || email.pristine">
+        ingrese el correo electronico
+      </p>
+    </div>
+
+    <div class="form_control">
+      <label for="password">contraseña</label>
+      <input formControlName="password" type="password" name="password" id="password">
+      <p class="form_error" [hidden]="password.valid || password.pristine">
+        ingrese la contraseña
+      </p>
+    </div>
+
+    <div class="form_actions">
+      <button type="submit">ingresar</button>
+    </div>
+  </form>
+  <div class="content__login__footer">
+    <p>¿Ya tienes tu cuenta? ingresa <a (click)="handleChangeToRegister()">aqui</a></p>
+    <p>¿olvidaste la contraseña? <a routerLink="cambiar-contraseña" (click)="handleCloseSing()">recuperar contraseña</a></p>
+  </div>
+</div>

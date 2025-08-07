@@ -1,0 +1,141 @@
+.content__profile {
+  min-width: 100%;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-primary);
+
+    h3{
+      padding: 10px 0;
+      color:  var(--color-primary);
+    }
+
+    button{
+      width: 30px;
+      height: 30px;
+      background-color: var(--color-primary);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-image: url("/assets/icons/edit.svg");
+      background-repeat: no-repeat;
+      background-size: 23px;
+      background-position: center;
+
+      &:hover {
+        box-shadow: 0 0 3px black;
+      }
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+    padding: 10px 0;
+
+    .form__control {
+      span{
+        color: var(--color-primary);
+        font-family: var(--font-bold);
+      }
+
+      div{
+        background-color: lightgray;
+        padding: 8px;
+        border-radius: 5px;
+        font-size: 15px;
+
+      }
+
+      .email {
+        text-transform: lowercase;
+      }
+    }
+  }
+}
+
+
+.overlay__profile {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+
+  &__popup{
+    min-width: min( 100% - 10%, 450px );
+    width: min( 100% - 10%, 450px );
+    max-width: min( 100% - 10%, 450px );
+    background-color: var(--color-primary);
+    border-radius: 5px;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+    box-shadow: 0 0 10px black;
+    transform: translateY(-100%);
+    transition: 0.5s ease all;
+
+    &__header{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      h4{
+        color: var(--color-white);
+      }
+
+      button {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background-color: transparent;
+        background-image: url("/assets/icons/x-circle.svg");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        cursor: pointer;
+      }
+    }
+
+    &__body {
+      .form_control{
+        label,
+        input{
+          color: var(--color-white);
+        }
+      }
+
+      .form_actions {
+        button{
+          background-color: var(--color-primary);
+          color: var(--color-white);
+          border: 1px solid var(--color-white);
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+
+.overlay__profile__active {
+  visibility: visible;
+  opacity: 1;
+
+  .overlay__profile__popup{
+    transform: translateY(0);
+  }
+
+}

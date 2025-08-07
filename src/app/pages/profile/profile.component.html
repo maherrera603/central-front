@@ -1,0 +1,90 @@
+<div class="content__profile">
+  <div class="content__profile__header">
+    <h3>Datos del usuario</h3>
+    @if( isAdmin || isUser ){
+      <button title="editar" (click)="handleOpenAndCloseOverlay()"></button>
+    }
+  </div>
+  <div class="content__profile__body">
+    <div class="form__control">
+      <span>nombres</span>
+      <div id="name_profile">
+        {{ user?.name }}
+      </div>
+    </div>
+
+    <div class="form__control">
+      <span>apellidos</span>
+      <div id="lastname_profile">
+        {{ user?.lastname }}
+      </div>
+    </div>
+
+    <div class="form__control">
+      <span>tipo de documento</span>
+      <div id="type_document_profile">
+        {{ user?.type_document }}
+      </div>
+    </div>
+
+    <div class="form__control">
+      <span>numero de documento</span>
+      <div id="document_profile">
+        {{ user?.document }}
+      </div>
+    </div>
+
+    <div class="form__control">
+      <span>numero de telefono</span>
+      <div id="phone_profile">
+        {{ user?.phone }}
+      </div>
+    </div>
+
+    <div class="form__control">
+      <span>correo electronico</span>
+      <div class="email_profile">
+        {{ user?.email }}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="overlay__profile" #overlayProfile>
+  <div class="overlay__profile__popup">
+    <div class="overlay__profile__popup__header">
+      <h4>actualizacion de datos</h4>
+      <button title="cerrar" (click)="handleOpenAndCloseOverlay()"></button>
+    </div>
+    <form [formGroup]="formUpdate" (ngSubmit)="handleSubmit()" class="overlay__profile__popup__body">
+      <div class="form_control">
+        <label for="name__profile">nombres</label>
+        <input formControlName="name" type="text" name="name" id="name__profile">
+        <p class="form_error" [hidden]="name.valid || name.pristine">
+          ingrese los nombres completos
+        </p>
+      </div>
+      <div class="form_control">
+        <label for="lastname__profile">apellidos</label>
+        <input formControlName="lastname" type="text" name="lastname" id="lastname__profile">
+        <p class="form_error" [hidden]="lastname.valid || lastname.pristine">
+          ingrese los apellidos completos
+        </p>
+      </div>
+      <div class="form_control">
+        <label for="phone__profile">numero de telefono</label>
+        <input formControlName="phone" type="tel" name="phone" id="phone__profile">
+        <p class="form_error" [hidden]="phone.valid || phone.pristine">
+          ingrese un numero de telefono valido
+        </p>
+      </div>
+      <div class="form_actions">
+        <button type="submit" title="actualizar">actualizar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<app-alerts #alert></app-alerts>

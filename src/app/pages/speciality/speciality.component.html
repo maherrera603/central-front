@@ -1,0 +1,98 @@
+<div class="content__speciality">
+  <div class="content__speciality__header">
+    <h3>especialidades</h3>
+
+    <div class="content__speciality__header__actions">
+      <div class="content__speciality__header__actions__search">
+        <select (change)="handleChangeFilter($event)">
+          <option disabled selected>filtrar por</option>
+          <option value="all">todos</option>
+          <option value="true">activos</option>
+          <option value="false">desactivados</option>
+        </select>
+      </div>
+      @if( isAdmin ){
+        <button class="btn_icon" type="button" title="crear especialidad" (click)="handleOpenAndCloseOverlay()"></button>
+      }
+    </div>
+  </div>
+
+  <ul class="content__speciality__body">
+    @for( speciality of specialities; track $index ){
+      <li class="content__speciality__body__item" (click)="loadSpeciality( speciality )">
+        <span>{{ $index + 1 }}</span>
+        {{ speciality.speciality }}
+      </li>
+    }
+  </ul>
+</div>
+
+
+<div class="overlay__speciality" #overlaySpeciality>
+  <div class="overlay__speciality__popup">
+    <div class="overlay__speciality__popup__header">
+      <h4>crear especialidad</h4>
+      <button type="button" title="cerrar popup" class="btn_icon" (click)="handleOpenAndCloseOverlay()"></button>
+    </div>
+    <form [formGroup]="formSpeciality" (ngSubmit)="handleSubmit()" class="overlay__speciality__popup__body">
+      <div class="form_control">
+        <label for="speciality">Especialidades</label>
+        <input formControlName="specialityF" type="text" name="specialityF" id="speciality">
+        <p class="form_error" [hidden]="specialityF.valid || specialityF.pristine">
+          ingrese la especialidad
+        </p>
+      </div>
+      <div class="form_control">
+        <label for="required_order">orden requerida</label>
+        <select formControlName="required_order" name="required_order" id="required_order">
+          <option disabled selected>seleccione el estado</option>
+          <option value="requerido">requerido</option>
+          <option value="no-requerido">no requerido</option>
+        </select>
+        <p class="form_error" [hidden]="required_order.valid">
+          seleccion una opcion valida
+        </p>
+      </div>
+
+      <div class="form_control">
+        <label for="required_authorization">autorizacion requerida</label>
+        <select formControlName="required_authorization" name="required_autorization" id="required_authorization">
+          <option disabled selected>seleccione el estado</option>
+          <option value="requerido">requerido</option>
+          <option selected value="no-requerido">no requerido</option>
+        </select>
+        <p class="form_error" [hidden]="required_authorization.valid">
+          seleccione una opcion valida
+        </p>
+      </div>
+
+      <div class="form_control">
+        <label for="isActive">autorizacion requerida</label>
+        <select formControlName="isActive" name="isActive" id="isActive">
+          <option disabled selected>seleccione el estado</option>
+          <option value="activo">activo</option>
+          <option selected value="no-activo">no activo</option>
+        </select>
+        <p class="form_error" [hidden]="isActive.valid">
+          seleccion una opcion valida
+        </p>
+      </div>
+
+      <div class="form_actions">
+        @if( !isEdit ){
+          <button type="submit">Guardar</button>
+        }
+
+        @if( isEdit ){
+
+          @if( isAdmin ){
+            <button type="button" (click)="handleDeleteSpeciality()" class="btn_danger" title="eliminar especialidad">eliminar</button>
+          }
+          <button type="button" (click)="handleUpdateSpeciality()" title="actualizar especialidad">guardar</button>
+        }
+      </div>
+    </form>
+  </div>
+</div>
+
+<app-alerts #alert></app-alerts>

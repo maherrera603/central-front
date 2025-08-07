@@ -1,0 +1,65 @@
+<nav [ngClass]="currentClass" class="navbar" #navbar>
+  <div class="navbar__header">
+    <h4>menu</h4>
+    <button (click)="handleCloseNavbar()"></button>
+  </div>
+  <ul class="navbar__body">
+
+    @if( isAdmin ){
+      <li>
+        <a routerLink="/admin" (click)="handleCloseNavbar()">perfil</a>
+      </li>
+
+      <li>
+        <a routerLink="/admin/empleados" (click)="handleCloseNavbar()">empleados</a>
+      </li>
+      <li>
+        <a routerLink="/admin/eps" (click)="handleCloseNavbar()">eps</a>
+      </li>
+      <li>
+        <a routerLink="/admin/especialidades" (click)="handleCloseNavbar()">especialidades</a>
+      </li>
+      <li>
+        <a routerLink="/admin/doctores" (click)="handleCloseNavbar()">doctores</a>
+      </li>
+    }
+
+    @if( isEmployee ){
+      <li>
+        <a routerLink="/funcionario" (click)="handleCloseNavbar()">perfil</a>
+      </li>
+      <li>
+        <a routerLink="/funcionario/notificaciones" (click)="handleCloseNavbar()">notificaciones</a>
+      </li>
+      <li>
+        <a routerLink="/funcionario/eps" (click)="handleCloseNavbar()">eps</a>
+      </li>
+      <li>
+        <a routerLink="/funcionario/especialidades" (click)="handleCloseNavbar()">especialidades</a>
+      </li>
+      <li>
+        <a routerLink="/funcionario/citas" (click)="handleCloseNavbar()">Citas</a>
+      </li>
+    }
+
+    @if( isUser ){
+      <li>
+        <a routerLink="/usuario" (click)="handleCloseNavbar()">perfil</a>
+      </li>
+      <li>
+        <a routerLink="/usuario/notificaciones" (click)="handleCloseNavbar()">notificaciones</a>
+      </li>
+      <li>
+        <a routerLink="/usuario/familiares">familiares</a>
+      </li>
+
+      <li>
+        <a routerLink="/usuario/solicitar-citas">Solicitar citas</a>
+      </li>
+      <li>
+        <a routerLink="/usuario/citas">citas</a>
+      </li>
+    }
+
+  </ul>
+</nav>

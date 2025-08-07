@@ -1,0 +1,164 @@
+<div class="content__quote">
+  <div class="content__quote__header">
+    <h3>Citas</h3>
+    <div class="content__quote__header__actions">
+      <input type="text" name="search" id="search" placeholder="filtrar por documento" (keydown)="handleFindQuoteByDocument($event)">
+    </div>
+  </div>
+  <ul class="content__quote__body">
+    @for( quote of quotes; track $index ) {
+      <li class="content__quote__body__item" (click)="handleLoadQuoteData( quote )">
+        <div class="content__quote__body__item__user">
+          <span>{{ letterInitials( quote ) }}</span>
+          {{ quote.name }} {{ quote.lastname }}
+        </div>
+
+        <span class="content__quote__body__item__status">
+          {{ readStatus(quote.status) }}
+        </span>
+      </li>
+    }
+  </ul>
+</div>
+
+
+<div class="overlay__quotes" #overlay>
+  <div class="overlay__quotes__popup">
+    <div class="overlay__quotes__popup__header">
+      <h4>Resumen de la cita medica</h4>
+      <button type="button" (click)="handleOpenAndCloseOverlay()"></button>
+    </div>
+    <div class="overlay__quotes__popup__body">
+      <div class="overlay__quotes__popup__body__summary">
+        <div class="form__control name">
+          <span>nombres</span>
+          <div>
+            {{ quote.name  }}
+          </div>
+        </div>
+
+        <div class="form__control lastname">
+          <span>apellidos</span>
+          <div>
+            {{ quote.lastname }}
+          </div>
+        </div>
+
+        <div class="form__control  type_document">
+          <span>tipo de documento</span>
+          <div>
+            {{ quote.type_document }}
+          </div>
+        </div>
+
+        <div class="form__control document">
+          <span>numero de documento</span>
+          <div>
+            {{ quote.document }}
+          </div>
+        </div>
+
+        <div class="form__control phone">
+          <span>numero de telefono</span>
+          <div>
+            {{ quote.phone }}
+          </div>
+        </div>
+
+        <div class="form__control eps">
+          <span>eps</span>
+          <div>
+            {{ quote.eps?.eps }}
+          </div>
+        </div>
+
+        <div class="form__control speciality">
+          <span>especialidad</span>
+          <div>
+            {{ quote.speciality?.speciality }}
+          </div>
+        </div>
+
+        @if( !isPending ){
+          <div class="form__control doctor">
+            <span>doctor</span>
+            <div>
+              Dr./a {{ quote.doctor?.name }} {{ quote.doctor?.lastname }}
+            </div>
+          </div>
+
+          <div class="form__control date">
+            <span>fecha de la cita</span>
+            <div>
+              {{ formatDate(quote.date) }}
+            </div>
+          </div>
+        }
+
+        @if( isEmployee && isCanceled){
+          <div class="form__control observations">
+            <span>motivo de cancelacion</span>
+            <div>
+              {{ quote.observations }}
+            </div>
+          </div>
+        }
+
+        @if( isEmployee && isCanceled){
+          <div class="form__control actions">
+            <button type="button" class="btn_danger" (click)="handleDeleteQuote()">eliminar</button>
+          </div>
+        }
+
+      </div>
+      @if( isEmployee && !isCanceled ){
+        <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="overlay__quotes__popup__body__data">
+          <div class="form_control">
+            <label for="doctor">doctor</label>
+            <select formControlName="doctor" name="doctors" id="doctors">
+              <option selected disabled>seleccione el medico</option>
+              @for( doctor of doctors; track $index ){
+                <option [value]="doctor.id">Dr/a. {{ doctor.name }} {{ doctor.lastname }}</option>
+              }
+            </select>
+            <div class="form_error" [hidden]="doctor.valid">
+              seleccione el medico
+            </div>
+          </div>
+
+          <div class="form_control">
+            <label for="dateQuote">fecha</label>
+            <input formControlName="dateQuote" type="datetime-local" name="dateQuote" id="dateQuote">
+            <div class="form_error" [hidden]="dateQuote.valid">
+              seleccione la fecha
+            </div>
+          </div>
+
+          <div class="form_actions">
+            <button type="submit">guardar</button>
+          </div>
+        </form>
+      }
+
+      @if(isUser && !isCanceled){
+        <form [formGroup]="formDeleteSoft" (ngSubmit)="handleSubmitDelete()" class="overlay__quotes__popup__body__data">
+          <div class="form_control">
+            <label for="observations">motivo de cancelacion de cita</label>
+            <textarea formControlName="observations" name="observations" id="observations"></textarea>
+            <p class="form_error" [hidden]="observations.valid || observations.pristine">
+              el campo es requerido
+            </p>
+          </div>
+          <div class="form_actions">
+            <button type="submit">enviar</button>
+          </div>
+        </form>
+      }
+
+    </div>
+  </div>
+
+</div>
+
+<app-alerts #alert></app-alerts>
+

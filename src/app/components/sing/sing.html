@@ -1,0 +1,14 @@
+<app-alerts #alertComponent />
+<div class="content__sing" id="content__sing">
+  <div class="content__sing__mask">
+    <div class="content__sing__mask__header">
+      <button (click)="handleCloseSing()"></button>
+    </div>
+
+    <div class="content__sing__mask__body">
+      <app-login #singIn [alertComponent]="alertComponent" [handleCloseSing]="handleCloseSing" />
+      <app-register #singUp [alertComponent]="alertComponent"/>
+    </div>
+  </div>
+
+</div>

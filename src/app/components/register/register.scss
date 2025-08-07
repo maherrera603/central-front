@@ -1,0 +1,102 @@
+.content__register {
+  position: absolute;
+  min-width: 100%;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: 0.5s ease all;
+
+
+  &__header {
+    color: var(--color-white);
+  }
+
+  &__body {
+    display: grid;
+    grid-template-areas:
+      "name lastname"
+      "type_document type_document"
+      "document phone"
+      "email password"
+      "btn-send btn-send"
+    ;
+    column-gap: 10px;
+
+    .name{
+      grid-area: name;
+    }
+    .lastname{
+      grid-area: lastname;
+    }
+    .type_document {
+      grid-area: type_document;
+    }
+
+    .document {
+      grid-area: document;
+    }
+
+    .phone{
+      grid-area: phone;
+    }
+
+    .email{
+      grid-area: email;
+    }
+
+    .password {
+      grid-area: password;
+    }
+    .btn-send {
+      grid-area: btn-send;
+    }
+
+    .form_control{
+      label,
+      input{
+        color: var(--color-white);
+      }
+    }
+
+    .form_actions {
+      button{
+        background-color: transparent;
+        border: 1px solid var(--color-white);
+        color: var(--color-white);
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    p{
+      color: var(--color-white);
+      font-size: 14px;
+      a{
+        color: blue;
+        cursor: pointer;
+        &:hover{
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+}
+
+
+.content__register__active {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  z-index: 1;
+}

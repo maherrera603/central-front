@@ -1,0 +1,25 @@
+.content__loading {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease all;
+
+  &__popup {
+    h3{
+      color: var(--color-primary);
+      font-family: var(--font-bold);
+      font-size: 25px;
+    }
+  }
+}
+
+.content__loading__active{
+  visibility: visible;
+  opacity: 1;
+  z-index: 4;
+}

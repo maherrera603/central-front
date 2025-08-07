@@ -1,0 +1,73 @@
+<div class="content__eps">
+  <div class="content__eps__header">
+    <h3>Eps</h3>
+    <div class="content__eps__header__actions">
+      <div class="content__eps__header__actions__search">
+        <select name="search" id="search" (change)="handleChangeSearch($event)">
+          <option selected disabled>filtrar por</option>
+          <option value="all">todos</option>
+          <option value="true">activos</option>
+          <option value="false">desactivados</option>
+        </select>
+      </div>
+      @if(isAdmin){
+        <button title="agregar eps" (click)="handleOpenAndCloseForm()"></button>
+      }
+    </div>
+  </div>
+
+  <ul class="content__eps__body">
+    @for( item of eps; track $index ){
+      <li class="content__eps__body__item" (click)="findEpsById( item.id )">
+        <span>{{ $index +1 }}</span>
+        {{ item.eps }}
+      </li>
+    }
+  </ul>
+</div>
+
+<div class="overlay__eps" #overlayEps>
+
+  <div class="overlay__eps__popup">
+    <div class="overlay__eps__popup__header">
+      <h4>Crear eps</h4>
+      <button title="cerrar popup" (click)="handleOpenAndCloseForm()"></button>
+    </div>
+
+    <form [formGroup]="formEps" (ngSubmit)="handleSubmit()" class="overlay__eps__popup__body">
+      <div class="form_control">
+        <label for="name__eps">nombre</label>
+        <input formControlName="name"  type="text" name="name" id="name__eps">
+        <p class="form_error" [hidden]="name.valid || name.pristine">
+          ingrese el nombre de la eps
+        </p>
+      </div>
+      <div class="form_control">
+        <label for="status">estado</label>
+        <select formControlName="status" name="status" id="status">
+          <option disabled>seleccione el estado</option>
+          <option value="true">activar</option>
+          <option selected value="false">desactivar</option>
+        </select>
+        <p class="form_error" [hidden]="status.valid">
+          seleccione el estado
+        </p>
+      </div>
+      <div class="form_actions">
+        @if( !isDelete ){
+          <button type="submit">guardar</button>
+        }
+
+        @if ( isDelete ){
+
+          @if( isAdmin ){
+            <button type="button" (click)="handleDeleteEps( epsOnly.id )" class="btn_delete">Eliminar</button>
+          }
+          <button type="button" (click)="handleUpdateEps()">actualizar</button>
+        }
+      </div>
+    </form>
+  </div>
+</div>
+
+<app-alerts #alert></app-alerts>

@@ -1,0 +1,118 @@
+/* You can add global styles to this file, and also import other style files */
+@use "./styles/fonts.scss";
+
+:root {
+  --color-primary: #4ECB71;
+  --color-white: #ffffff;
+  --font-ligth: "Jet-Brains-Ligth";
+  --font-medium: "Jet-Brains-medium";
+  --font-bold: "Jet-Brains-Bold";
+  --max-width-mobile: 480px;
+  --tablet-min-width: 481px;
+  --tablet-max-width: 768px;
+  --desktop: 769px;
+}
+
+
+* {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-ligth);
+  box-sizing: border-box;
+  text-transform: capitalize;
+}
+
+html,
+body,
+app-root{
+  height: 100%;
+  margin: 0;
+}
+
+app-root{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  // overflow: hidden;
+}
+
+main {
+  flex: 1;
+  padding: 1px;
+  min-width: 90%;
+  width: 90%;
+  max-width: 90%;
+  height: auto;
+  margin: auto;
+}
+
+
+
+button {
+  border: 1px solid;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  row-gap: 13px;
+}
+
+.form_control {
+  display: flex;
+  flex-direction: column;
+
+  input,
+  select{
+    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+    min-height: 30px;
+    height: auto;
+    max-height: 40px;
+    padding: 7px 10px;
+    background-color: transparent;
+    border: 1px solid var(--color-white);
+    outline: none;
+    border-radius: 3px;
+    text-transform: none;
+  }
+}
+
+.form_error {
+  color: red;
+  font-size: 14px;
+}
+
+.form_actions {
+  min-width: 100%;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: row;
+  column-gap: 5px;
+
+  button {
+    width: 100%;
+    padding: 7px 0;
+    border: none;
+    border-radius: 3px;
+  }
+}
+
+.btn_danger {
+  background-color: red !important;
+}
+
+.btn_icon{
+    width: 33px;
+    height: 33px;
+    border-color: var(--color-primary);
+    background-color: transparent;
+    background-size: 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 5px;
+    cursor: pointer;
+}

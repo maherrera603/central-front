@@ -1,0 +1,92 @@
+<div class="content__employees">
+
+  <div class="content__employees__header">
+      <h3 class="content__employees__header__title">Empleados</h3>
+      <button title="agregar empleado" (click)="HandleOpenAndCloseOverlay()"></button>
+  </div>
+
+
+  <ul class="content__employees__body">
+    @for( employee of employees; track employee.id ){
+    <li class="content__employees__body__item" (click)="findEmployeeById( employee.id )">
+        <span>{{ letterInitials(employee.name, employee.lastname) }}</span>
+        <p>{{ employee.name }} {{ employee.lastname }}</p>
+      </li>
+    }
+  </ul>
+
+</div>
+
+
+<div class="overlay__employees" #overlay>
+  <div class="overlay__employees__popup">
+    <div class="overlay__employees__popup__header">
+      <h4>Actualizar empleado</h4>
+      <button (click)="HandleOpenAndCloseOverlay()"></button>
+    </div>
+    <form [formGroup]="formSingUp" (ngSubmit)="handleSubmit()" class="overlay__employees__popup__body">
+      <div class="form_control name">
+        <label for="name">nombres completos</label>
+        <input formControlName="name" type="text" name="name" id="name__employee">
+        <p class="form_error" [hidden]="name.valid || name.pristine">ingrese el nombre completo</p>
+      </div>
+
+      <div class="form_control lastname">
+        <label for="name">apellidos completos</label>
+        <input formControlName="lastname" type="text" name="lastname" id="lastname__employee">
+        <p class="form_error" [hidden]="lastname.valid || lastname.pristine" >ingrese los apellidos completo</p>
+      </div>
+
+      <div class="form_control type_document">
+        <label for="type_document">tipo de documento</label>
+        <select formControlName="type_document" name="type_dcument" id="type_document__employee">
+          <option value="c.c">cedula de ciudadania</option>
+          <option value="p.p">pasaporte</option>
+          <option value="l.c">licencia de conducir</option>
+          <option value="t.r">tarjeta de residencia</option>
+          <option value="c.m">carne militar</option>
+        </select>
+        <p class="form_error" [hidden]="typeDocument.valid">seleccione el tipo de documento</p>
+      </div>
+
+      <div class="form_control document">
+        <label for="name">numero de documento</label>
+        <input formControlName="document" type="text" name="document" id="document__employee">
+        <p class="form_error" [hidden]="document.valid || document.pristine">ingrese el numero de documento</p>
+      </div>
+
+      <div class="form_control phone">
+        <label for="name">numero de telefono</label>
+        <input formControlName="phone" type="tel" name="phone" id="phone__employee">
+        <p class="form_error" [hidden]="phone.valid || phone.pristine">ingrese el numero de telefono</p>
+      </div>
+
+      <div class="form_control email">
+        <label for="email">correo electronico</label>
+        <input formControlName="email" type="email" name="email" id="email__employee">
+        <p class="form_error" [hidden]="email.valid || email.pristine">ingrese el correo electronico</p>
+      </div>
+
+      <div class="form_control password">
+        <label for="password">contraseña</label>
+        <input formControlName="password" type="password" name="password" id="password__employee" [readonly]="isDelete">
+        <p class="form_error" [hidden]="password.valid || password.pristine">ingrese la contraseña</p>
+      </div>
+
+      <div class="form_actions action">
+        @if(!isDelete){
+          <button type="submit" title="guardar">guardar</button>
+        }
+
+        @if(isDelete){
+          <button type="button" (click)="handleDeleteEmployee(employee.id)">eliminar</button>
+        }
+
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
+<app-alerts #alert></app-alerts>

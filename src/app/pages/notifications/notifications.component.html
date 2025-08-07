@@ -1,0 +1,34 @@
+<div class="content__notifications">
+  <div class="content__notifications__header">
+    <h3>notificaciones</h3>
+  </div>
+
+  <ul class="content__notifications__body">
+    @for( notification of notifications; track $index){
+        <li class="content__notifications__body__item" (click)="loadNotificationData( notification)">
+            <span>{{ $index + 1 }}</span>
+            {{ notification.message }}
+        </li>
+    }
+  </ul>
+</div>
+
+
+<div class="overlay__notifications" #popup>
+  <div class="overlay__notifications__popup">
+    <div class="overlay__notifications__popup__header">
+      <h4>Notificacion</h4>
+      <button class="btn_icon" title="cerrar popup" (click)="handleOpenAndCloseOverlay()"></button>
+    </div>
+    <div class="overlay__notifications__popup__body">
+        <p>
+            {{ this.notification.message }}
+        </p>
+
+        <button class="btn_danger" (click)="handleDeleteNotification()">eliminar</button>
+    </div>
+  </div>
+</div>
+
+
+<app-alerts #alert></app-alerts>
