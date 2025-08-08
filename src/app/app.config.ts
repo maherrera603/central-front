@@ -12,7 +12,7 @@ import { SocketIoConfig, provideSocketIo } from 'ngx-socket-io';
 import { Envs } from './config';
 
 
-const config: SocketIoConfig = { url: Envs.envs.WS_URL, options: {} };
+const config: SocketIoConfig = { url: Envs.envs.WS_URL, options: { path: "/socket.io"} };
 
 export const appConfig: ApplicationConfig = {
   providers: [
